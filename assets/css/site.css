@@ -1100,7 +1100,7 @@ nav a::after { background: var(--accent-line); height: 2px; }
 .proj-card::before { background: var(--accent-line); }
 .spec-row { gap: 1rem; }
 .spec-row span:last-child { text-align: right; }
-.fw-body { grid-template-columns: minmax(0,3fr) minmax(0,2fr) minmax(0,2fr); gap: 2.5rem; }
+.fw-body { grid-template-columns: minmax(0,3fr) minmax(0,3fr) minmax(0,2fr); gap: 2.5rem; }
 .fw-text p { font-size: 1rem; line-height: 1.7; }
 .fw-btn:hover { color: var(--accent); }
 .clink-label { font-size: .72rem; }
