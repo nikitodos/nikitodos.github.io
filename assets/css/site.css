@@ -531,7 +531,7 @@
 
   /* ── FRAMEWORK DARK BAND ── */
   .fw-body {
-    display: grid; grid-template-columns: 3fr 500px 2fr; /* ← cambia 220px a piacere */
+    display: grid; grid-template-columns: 3fr 220px 2fr; /* ← cambia 220px a piacere */
     gap: 3rem; align-items: center;
   }
   .fw-logo {
