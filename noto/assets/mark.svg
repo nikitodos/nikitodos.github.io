@@ -1,1 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Noto"><circle cx="100" cy="100" r="96" fill="#D9853B"/><path d="M5 122A96 96 0 0 0 195 122Z" fill="#1D100A"/><path d="M108 24C138 44 150 78 150 104H108Z" fill="#FBF4E9"/><path d="M100 22h6v90h-6z" fill="#1D100A"/><path d="M46 106h112c-6 12-20 18-34 18H72c-13 0-22-7-26-18Z" fill="#FBF4E9"/><path d="M96 124h9v34h-9zM66 158h69c0 5-4 7-9 7H75c-5 0-9-2-9-7Z" fill="#FFC56B"/></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="1340" viewBox="0 0 1200 1340" role="img" aria-labelledby="titolo descrizione">
+  <title id="titolo">NOTO · Kraken Mare · Titan · Senza testo</title>
+  <desc id="descrizione">Un aliscafo robotico a vela alare su Kraken Mare. I tentacoli incorniciano lo scafo, con Saturno nel cielo ambrato di Titano.</desc>
+  <defs>
+    <clipPath id="finestra"><path d="M600 97.268 L1096 383.634 V956.366 L600 1242.732 104 956.366 V383.634Z"/></clipPath>
+  </defs>
+  <g id="patch" inkscape:groupmode="layer" inkscape:label="01 · Cornice" >
+    <path fill="#061831" d="M600 9.512 L1172 339.756 V1000.244 L600 1330.488 28 1000.244 V339.756Z"/>
+    <path fill="#FFF1D2" d="M600 33.760 L1151 351.880 V988.120 L600 1306.240 49 988.120 V351.880Z"/>
+    <path fill="none" d="M90 375.55 L600 81.1 1110 375.55 V964.45 L600 1258.9 90 964.45Z" stroke="#061831" stroke-width="7"/>
+    <path fill="#EC5B16" d="M600 97.268 L1096 383.634 V956.366 L600 1242.732 104 956.366 V383.634Z"/>
+  </g>
+  <g id="saturn" inkscape:groupmode="layer" inkscape:label="02 · Saturno e foschia" clip-path="url(#finestra)">
+    <g id="anelli" transform="translate(571 450) rotate(-16)">
+    <path fill="#FFF1D2" d="M-532 1 A532 57 0 0 1 532 1 H480 A480 47 0 0 0 -480 1Z"/>
+    <path fill="#FFF1D2" d="M-437 1 A437 37 0 0 1 437 1 H322 A322 23 0 0 0 -322 1Z"/>
+    <ellipse fill="#FFB632" cx="0" cy="0" rx="243" ry="243"/>
+    <path fill="#EC951F" d="M-243 0 Q0 -78 243 0 A243 243 0 0 1 -243 0Z"/>
+    <path fill="#FFF1D2" d="M-532 -1 A532 57 0 0 0 532 -1 H480 A480 47 0 0 1 -480 -1Z"/>
+    <path fill="#FFF1D2" d="M-437 -1 A437 37 0 0 0 437 -1 H322 A322 23 0 0 1 -322 -1Z"/>
+  </g>
+    <path fill="#EC951F" d="M78 687 Q225 605 408 572 Q776 485 1122 675 V940 H78Z"/>
+    <path fill="#C96118" d="M78 743 Q583 535 1122 733 V942 H78Z"/>
+  </g>
+  <g id="mare" inkscape:groupmode="layer" inkscape:label="03 · Kraken Mare" clip-path="url(#finestra)">
+    <path fill="#061831" d="M82 889 C185 929 268 858 402 885 S613 883 679 888 C799 862 877 906 947 888 Q1038 864 1120 884 V1280 H82Z"/>
+    <path fill="#008889" d="M233 893 C411 856 465 927 610 880 C484 939 375 877 233 893Z M618 901 Q779 860 907 897 Q797 878 716 900 Q666 910 618 901Z"/>
+    <g id="kraken-sinistra">
+    <path fill="#061831" d="M73 888 Q170 862 147 786 C121 701 191 607 267 615 C344 622 356 709 308 716 C284 720 270 698 286 680 Q281 705 303 701 C329 696 307 646 261 658 C195 676 209 764 240 794 C263 816 302 862 312 922 H73Z"/>
+    <path fill="#008889" d="M143 766 C127 693 198 600 269 613 C313 621 342 652 334 685 C328 626 223 593 143 766Z"/>
+    <path fill="#008889" d="M166 701 C116 805 220 839 212 908 L184 911 Q189 882 168 849 Q168 871 150 888 C176 830 110 800 166 701Z"/>
+    <ellipse fill="#FFF1D2" cx="222" cy="672" rx="7" ry="12" transform="rotate(44 222 672)"/>
+    <ellipse fill="#FFF1D2" cx="200" cy="717" rx="11" ry="17" transform="rotate(23 200 717)"/>
+    <ellipse fill="#FFF1D2" cx="199" cy="768" rx="14" ry="21" transform="rotate(-12 199 768)"/>
+    <ellipse fill="#FFF1D2" cx="224" cy="819" rx="16" ry="24" transform="rotate(-34 224 819)"/>
+    <ellipse fill="#FFF1D2" cx="261" cy="875" rx="17" ry="26" transform="rotate(-32 261 875)"/>
+  </g>
+    <g id="kraken-dritta" transform="translate(1200 0) scale(-1 1)">
+    <path fill="#061831" d="M73 888 Q170 862 147 786 C121 701 191 607 267 615 C344 622 356 709 308 716 C284 720 270 698 286 680 Q281 705 303 701 C329 696 307 646 261 658 C195 676 209 764 240 794 C263 816 302 862 312 922 H73Z"/>
+    <path fill="#008889" d="M143 766 C127 693 198 600 269 613 C313 621 342 652 334 685 C328 626 223 593 143 766Z"/>
+    <path fill="#008889" d="M166 701 C116 805 220 839 212 908 L184 911 Q189 882 168 849 Q168 871 150 888 C176 830 110 800 166 701Z"/>
+    <ellipse fill="#FFF1D2" cx="222" cy="672" rx="7" ry="12" transform="rotate(44 222 672)"/>
+    <ellipse fill="#FFF1D2" cx="200" cy="717" rx="11" ry="17" transform="rotate(23 200 717)"/>
+    <ellipse fill="#FFF1D2" cx="199" cy="768" rx="14" ry="21" transform="rotate(-12 199 768)"/>
+    <ellipse fill="#FFF1D2" cx="224" cy="819" rx="16" ry="24" transform="rotate(-34 224 819)"/>
+    <ellipse fill="#FFF1D2" cx="261" cy="875" rx="17" ry="26" transform="rotate(-32 261 875)"/>
+  </g>
+    <path fill="#008889" d="M67 939 Q154 871 284 914 C360 938 400 936 455 941 C316 948 264 927 208 936 L135 945 Q192 932 214 919 C161 906 110 920 67 939Z"/>
+    <path fill="#008889" d="M1126 936 C996 879 937 953 819 935 C935 929 992 854 1126 925Z"/>
+  </g>
+  <g id="wing" inkscape:groupmode="layer" inkscape:label="04 · Vela alare" >
+    <path fill="#061831" d="M463 775 C488 482 546 252 640 155 L651 145 C601 379 633 577 676 760 L645 765 L622 750 L485 772 L483 798 L463 800Z"/>
+    <path fill="#FFF1D2" d="M475 760 C494 518 553 272 639 166 C591 393 627 604 657 742 Q577 738 475 760Z"/>
+    <path fill="#EC5B16" d="M478 741 C505 602 576 419 619 302 Q608 412 618 494 C548 560 506 659 478 741Z"/>
+    <path fill="#061831" d="M554 313 Q592 290 629 284 L627 291 Q594 295 554 318Z M502 494 Q560 464 622 457 V464 Q562 470 502 499Z M479 673 Q551 641 651 650 V657 Q563 646 479 678Z"/>
+  </g>
+  <g id="vessel" inkscape:groupmode="layer" inkscape:label="05 · Scafo, stabilizzatori e foil" >
+    <path fill="#061831" d="M496 826 L525 821 L484 929 H473Z M647 824 L682 818 L650 926 H638Z"/>
+    <path fill="#FFF1D2" d="M500 831 L512 831 L481 926 L476 927Z M651 835 L663 832 L646 923 L640 926Z"/>
+    <path fill="#061831" d="M308 810 L527 780 L630 777 L879 808 L875 827 L635 806 L317 826Z"/>
+    <path fill="#FFF1D2" d="M332 810 L536 785 L533 794 L336 818Z M673 788 L867 810 V817 L676 799Z"/>
+    <path fill="#061831" d="M290 813 L351 785 L373 795 L377 825 L362 841 H308 L289 829Z M802 813 L845 791 L897 807 L899 826 L881 841 H815 L801 832Z"/>
+    <path fill="#FFF1D2" d="M295 814 L351 791 L366 799 Q329 801 295 814Z M295 819 Q335 807 369 805 L370 823 L295 829Z M815 811 L845 797 L892 809 L888 811Z M824 816 H893 L892 828 L815 829Z"/>
+    <path fill="#061831" d="M511 788 L556 751 L603 738 L661 739 L690 760 L749 775 L686 837 L620 859 L545 840 L475 840 L480 811 L511 804Z"/>
+    <path fill="#FFF1D2" d="M516 789 L562 755 L606 744 L656 745 L679 760 L741 777 L620 852 L598 822 L481 834 L484 820 L502 811 L502 820 L597 810 L604 789 Q661 780 739 777 C661 765 576 792 517 796Z"/>
+    <path fill="#061831" d="M538 779 L565 757 L592 749 L571 773Z M597 768 L611 751 L652 751 L672 759Z"/>
+    <path fill="#008889" d="M545 773 L565 757 L587 751Z M630 751 H636 L644 763 H640Z"/>
+    <path fill="#061831" d="M622 746 L625 707 H630 L631 746Z"/>
+    <ellipse fill="#061831" cx="627.5" cy="705" rx="4.6" ry="4.6"/>
+  </g>
+  <g id="wake" inkscape:groupmode="layer" inkscape:label="06 · Scia" >
+    <path fill="#FFF1D2" d="M345 925 Q402 907 444 916 L424 898 L455 909 Q438 892 404 872 Q451 884 467 903 L459 884 L480 916 L498 902 L493 916 L516 913 L500 923 L535 934 Q426 920 345 925Z M577 936 L619 925 L603 916 L640 922 L663 895 L660 910 Q681 891 719 879 Q693 898 688 909 L720 898 L703 915 Q745 906 785 923 Q672 916 577 936Z"/>
+    <ellipse fill="#FFF1D2" cx="397" cy="892" rx="10" ry="3.8" transform="rotate(27 397 892)"/>
+    <ellipse fill="#FFF1D2" cx="446" cy="869" rx="10" ry="4" transform="rotate(43 446 869)"/>
+    <ellipse fill="#FFF1D2" cx="683" cy="878" rx="10" ry="4" transform="rotate(-43 683 878)"/>
+    <ellipse fill="#FFF1D2" cx="734" cy="889" rx="10" ry="3.8" transform="rotate(-27 734 889)"/>
+    <path fill="#008889" d="M422 928 C481 923 536 951 631 955 C547 960 496 936 422 928Z M597 946 C778 890 805 957 983 957 C809 976 785 912 597 946Z"/>
+  </g>
+  <g id="mascotte" inkscape:groupmode="layer" inkscape:label="07 · Kraken" >
+    <g id="calamaro" transform="translate(600 993) scale(1.13)">
+    <path fill="#FFB632" d="M0 0 C-15 17 -46 53 -46 72 C-46 85 -30 85 -30 99 C-30 129 -79 109 -68 150 C-63 127 -35 139 -22 113 C-23 134 -53 143 -34 167 C-36 145 -13 146 -9 116 Q-11 149 0 174 Q11 149 9 116 C13 146 36 145 34 167 C53 143 23 134 22 113 C35 139 63 127 68 150 C79 109 30 129 30 99 C30 85 46 85 46 72 C46 53 15 17 0 0Z"/>
+    <path fill="#061831" d="M-33 69 Q-12 75 -9 92 Q-28 91 -33 69Z M33 69 Q12 75 9 92 Q28 91 33 69Z"/>
+  </g>
+  </g>
+</svg>
