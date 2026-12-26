@@ -1161,3 +1161,10 @@ footer { border-top: 3px solid var(--accent-line); }
 .proj-card.still:hover::before { height: 0; }
 .proj-card.still .pc-link::after { content: none; }
 .proj-card.still:hover .pc-link { color: var(--muted); }
+
+/* card with more than one link: the first one covers the whole card */
+.proj-card.links .pc-link { text-decoration: none; position: relative; z-index: 2; }
+.proj-card.links .pc-link + .pc-link { margin-top: .7rem; }
+.proj-card.links .pc-link.main { position: static; }
+.proj-card.links .pc-link.main::before { content: ''; position: absolute; inset: 0; z-index: 1; }
+.proj-card.links .pc-link:hover { text-decoration: underline; }
