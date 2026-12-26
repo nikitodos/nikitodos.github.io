@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<meta name="theme-color" content="#04070d">
+<meta name="author" content="Giovanni Nicola D'Aloisio">
+<meta name="description" content="Snowfinch, a 2.2 m demonstrator, and Fulvus, the two-stage spaceplane it leads to. Follow a whole flight in 3D.">
+<meta property="og:title" content="Fulvus · A spaceplane for runways">
+<meta property="og:description" content="Snowfinch, a 2.2 m demonstrator, and Fulvus, the spaceplane it leads to. A concept study in 3D.">
+<meta property="og:image" content="https://nikitodos.github.io/fulvus/assets/preview.jpg">
+<title>Fulvus · A spaceplane for runways</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="home">
+<canvas id="gl" aria-label="Fulvus 3D"></canvas>
+<canvas id="fade" aria-hidden="true"></canvas>
+<div id="pins" aria-hidden="true"></div>
+<header><button id="brand" data-a="go:home"><img src="assets/mark.svg" alt="" width="40" height="40"><span>FULVUS</span></button><nav></nav><div id="actions"></div></header>
+<section id="card"><button id="grab" data-a="sheet" aria-label="Panel"></button><div id="body" aria-live="polite"></div></section>
+<div id="hud" hidden></div>
+<div id="mark" hidden aria-hidden="true"><svg viewBox="-30 -14 60 28" width="60" height="28" fill="none" stroke="currentColor" stroke-width="3"><circle r="9"/><path d="M-28 0h19M9 0h19M0-9v-5"/></svg></div>
+<div id="cue" role="status" hidden></div>
+<div id="pad" hidden></div>
+<div id="tools"></div>
+<footer></footer>
+<div id="toast" role="status"></div>
+<dialog id="dialog"></dialog>
+<div id="veil"><img src="assets/mark.svg" alt=""><p>FULVUS</p></div>
+<noscript>Enable JavaScript to explore Fulvus.</noscript>
+<script type="module" src="app.js"></script>
+</body></html>
