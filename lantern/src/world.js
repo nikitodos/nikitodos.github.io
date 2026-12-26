@@ -5,6 +5,7 @@ import {LineGeometry} from 'three/addons/lines/LineGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 import {Sky} from './sky.js';
 import {model,metal} from './models.js';
+import {need} from './models.js';
 import {plume} from './launchers.js';
 import {sub,add,mul,dot,len,norm,v3,clamp,RE,RM,cross} from './math.js';
 export class World{
@@ -21,9 +22,9 @@ export class World{
  env(){const s=new T.Scene(),m=new T.Mesh(new T.SphereGeometry(10,32,16),new T.ShaderMaterial({side:T.BackSide,vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 p;void main(){vec3 v=normalize(p);float a=smoothstep(-.25,.5,v.y);vec3 c=mix(vec3(.10,.13,.19),vec3(.05,.06,.09),a);c+=vec3(1.3,1.35,1.5)*smoothstep(.80,.96,dot(v,normalize(vec3(.6,.55,.5))));c+=vec3(.35,.45,.62)*smoothstep(.55,.98,dot(v,normalize(vec3(-.8,-.2,.4))));gl_FragColor=vec4(c,1.);}'}));s.add(m);const g=new T.PMREMGenerator(this.r);this.near.environment=g.fromScene(s,.03).texture;this.near.environmentIntensity=.9}
  bodies(){
   // images are decoded off the main thread and sent to the GPU as soon as they arrive, so no frame waits for them
-  const L=new T.TextureLoader();this.tx={};const tex=(f,s)=>{const t=new T.Texture();t.wrapS=T.RepeatWrapping;t.anisotropy=this.touch?4:8;if(s)t.colorSpace=T.SRGBColorSpace;
+  const L=new T.TextureLoader();this.tx={};const tex=(f,s,late)=>{const t=new T.Texture();t.wrapS=T.RepeatWrapping;t.anisotropy=this.touch?4:8;if(s)t.colorSpace=T.SRGBColorSpace;
    const done=()=>{t.needsUpdate=true;try{this.r.initTexture(t)}catch{}this.wake?.()};
-   this.tx[f]=(async()=>{try{const b=await (await fetch('assets/'+f)).blob(),i=await createImageBitmap(b,{imageOrientation:'flipY',premultiplyAlpha:'none',colorSpaceConversion:'none'});t.image=i;t.flipY=false;done()}catch{await new Promise(r=>L.load('assets/'+f,q=>{t.image=q.image;t.flipY=true;done();r()},undefined,r))}})();return t};
+   this.tx[f]=(async()=>{try{if(late)await late;const b=await (await fetch('assets/'+f,{priority:late?'low':'auto'})).blob(),i=await createImageBitmap(b,{imageOrientation:'flipY',premultiplyAlpha:'none',colorSpaceConversion:'none'});t.image=i;t.flipY=false;done()}catch{await new Promise(r=>L.load('assets/'+f,q=>{t.image=q.image;t.flipY=true;done();r()},undefined,r))}})();return t};
   const sun={value:new T.Vector3(1,0,0)};this.sunU=sun;const cla=this.earthClouds={value:1};
   const V='varying vec2 q;varying vec3 n,e,w;void main(){q=uv;n=normalize(mat3(modelMatrix)*normal);e=normalize(mat3(modelMatrix)*vec3(position.z,0.,-position.x)+1e-6);vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}';
   this.earth=new T.Mesh(new T.SphereGeometry(RE,256,160),new T.ShaderMaterial({uniforms:{a:{value:tex('earth_c.webp',1)},k:{value:tex('earth_k.webp')},sun,cla},vertexShader:V,fragmentShader:`varying vec2 q;varying vec3 n,e,w;uniform sampler2D a,k;uniform vec3 sun;uniform float cla;float h3(vec3 a){return fract(sin(dot(a,vec3(12.71,31.17,7.47)))*4375.85);}float N3(vec3 a){vec3 i=floor(a),f=fract(a);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+1.),f.x),f.y),f.z);}void main(){vec3 N=normalize(n),E=normalize(-w);float d=dot(N,sun),l=smoothstep(-.08,.35,d)*max(d,0.)+.0;vec3 c=texture2D(a,q).rgb;float cl=texture2D(k,q).r,sh=texture2D(k,q+vec2(.0012,.0009)).r;float nz=${this.touch?'N3(n*260.)*.7+N3(n*900.)*.3':'N3(n*260.)*.55+N3(n*900.)*.3+N3(n*2600.)*.15'};nz=mix(nz,.48,smoothstep(9000.,40000.,length(w)));cl=clamp(cl*(.55+.95*nz),0.,1.)*cla;sh*=cla;c=pow(c,vec3(.80))*1.12*(.86+.28*nz);
@@ -36,7 +37,7 @@ export class World{
     #include <colorspace_fragment>
    }`}));
   this.halo=new T.Mesh(new T.SphereGeometry(RE*1.022,160,100),new T.ShaderMaterial({side:T.BackSide,transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{sun,amt:{value:1}},vertexShader:V,fragmentShader:'varying vec3 n,w;uniform vec3 sun;uniform float amt;void main(){vec3 N=normalize(n),E=normalize(-w);float r=clamp(-dot(N,E)*4.8,0.,1.),d=dot(N,sun);vec3 c=mix(vec3(1.,.45,.2),vec3(.28,.56,1.),smoothstep(-.1,.25,d));gl_FragColor=vec4(c*pow(r,2.4)*smoothstep(-.25,.25,d)*1.1*amt,1.);}'}));this.earth.add(this.halo);
-  this.moon=new T.Mesh(new T.SphereGeometry(RM,256,160),new T.ShaderMaterial({uniforms:{a:{value:tex('moon_c.webp',1)},k:{value:tex('moon_n.webp')},sun,fill:{value:.02}},vertexShader:V,fragmentShader:`varying vec2 q;varying vec3 n,e,w;uniform sampler2D a,k;uniform vec3 sun;uniform float fill;void main(){vec3 N=normalize(n),U=normalize(e),W=cross(N,U);vec3 c=texture2D(a,q).rgb,t=texture2D(k,q).rgb;vec2 s=(t.xy-.502)*1.9;vec3 F=normalize(N+U*s.x+W*s.y);float d=dot(N,sun),b=dot(F,sun);float l=max(b,0.)*smoothstep(-.06,.07,d);float g=pow(c.g,1.12);vec3 E=normalize(-w);l*=mix(1.,1.18,pow(max(dot(E,sun),0.),3.));vec3 al=vec3(1.0,.975,.94)*(.30+1.25*g);vec3 col=al*(l*1.35+fill*(.55+.45*clamp(dot(F,E),0.,1.)));gl_FragColor=vec4(col,1.);
+  this.moon=new T.Mesh(new T.SphereGeometry(RM,256,160),new T.ShaderMaterial({uniforms:{a:{value:tex('moon_c.webp',1)},k:{value:tex('moon_n.webp',0,new Promise(r=>this.release=r))},sun,fill:{value:.02}},vertexShader:V,fragmentShader:`varying vec2 q;varying vec3 n,e,w;uniform sampler2D a,k;uniform vec3 sun;uniform float fill;void main(){vec3 N=normalize(n),U=normalize(e),W=cross(N,U);vec3 c=texture2D(a,q).rgb,t=texture2D(k,q).rgb;vec2 s=(t.xy-.502)*1.9;vec3 F=normalize(N+U*s.x+W*s.y);float d=dot(N,sun),b=dot(F,sun);float l=max(b,0.)*smoothstep(-.06,.07,d);float g=pow(c.g,1.12);vec3 E=normalize(-w);l*=mix(1.,1.18,pow(max(dot(E,sun),0.),3.));vec3 al=vec3(1.0,.975,.94)*(.30+1.25*g);vec3 col=al*(l*1.35+fill*(.55+.45*clamp(dot(F,E),0.,1.)));gl_FragColor=vec4(col,1.);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
    }`}));
@@ -53,7 +54,7 @@ export class World{
  }
  // light missions fly a larger Ember and a lower Silk
  light(v){v=v?1:0;if(this.isLight===v)return;this.isLight=v;this.rest=this.rests[v];for(const k in this.part){const g=this.part[k];if(!g.alt)continue;if(v&&!g.alt.children.length)g.alt.add(model(k+'L',1));g.children[0].visible=!v;g.alt.visible=!!v}}
- vehicle(k){return this.show[k]??=(()=>{const g=new T.Group();g.add(model({spark:'burn1',flame:'burn2',ember:'burn3',emberL:'burn3L'}[k]||k));g.visible=false;this.near.add(g);return g})()}
+ vehicle(k){return this.show[k]??=(()=>{const g=new T.Group(),n={spark:'burn1',flame:'burn2',ember:'burn3',emberL:'burn3L'}[k]||k;need(n);g.add(model(n));g.visible=false;this.near.add(g);return g})()}
  // polyline in km around an anchor; frac shows only its first part
  line(id,make,color,w=1.6,dash=false){let l=this.lines[id];const v=make.key;if(!l){const m=new LineMaterial({color,linewidth:w,transparent:true,depthWrite:false,dashed:dash,dashSize:1,gapSize:1});l=this.lines[id]=new Line2(new LineGeometry(),m);l.frustumCulled=false;this.far.add(l)}
   if(l.userData.key!==v){l.userData.key=v;const p=make();const a=new Float32Array(p.length*3);p.forEach((q,i)=>a.set(q,i*3));l.geometry.dispose();l.geometry=new LineGeometry();l.geometry.setPositions(a);l.userData.n=p.length-1;if(dash){l.computeLineDistances();let s=0;for(let i=1;i<p.length;i++)s+=len(sub(p[i],p[i-1]));l.material.dashSize=s/170;l.material.gapSize=s/170}}

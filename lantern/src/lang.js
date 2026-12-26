@@ -117,6 +117,8 @@ Orbit time|Temps orbital|Tiempo orbital|Bahnzeit
 Point your phone|Pointez votre téléphone|Apunta el móvil|Handy ausrichten
 Constellations|Constellations|Constelaciones|Sternbilder
 Search|Rechercher|Buscar|Suchen
+Drag to rotate|Glisser pour tourner|Arrastra para girar|Zum Drehen ziehen
+Drag to move|Glisser pour se déplacer|Arrastra para moverte|Zum Verschieben ziehen
 Reset view|Réinitialiser la vue|Restablecer la vista|Ansicht zurücksetzen
 Star|Étoile|Estrella|Stern
 Magnitude|Magnitude|Magnitud|Helligkeit

@@ -6,13 +6,17 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),store={};
 const K={};
 export let onload=()=>{};export const setOnload=f=>onload=f;
+// meshes wait until the data of the first view are in, unless a view asks for them at once
+let open=false;const queue=[];export const release=()=>{open=true;for(const go of queue.splice(0))go()};
+export const need=(...n)=>n.forEach(k=>get(k).go());
 function get(name){
- return store[name]??=(()=>{const s={ready:false,scene:null};
-  s.p=loader.loadAsync('assets/models/'+name+'.glb').then(g=>{
+ return store[name]??=(()=>{const s={ready:false,scene:null};const start=new Promise(r=>s.go=r);open?s.go():queue.push(s.go);
+  s.p=start.then(()=>loader.loadAsync('assets/models/'+name+'.glb')).then(g=>{
    g.scene.traverse(o=>{if(o.isMesh){o.material.flatShading=true;o.material.needsUpdate=true;o.material.envMapIntensity=1.1}});
    s.scene=g.scene;s.ready=true;onload(name)}).catch(e=>console.warn(name,e));return s})()
 }
 export const preload=(...n)=>n.forEach(get);
+export const whenLoaded=n=>get(n).p;
 export const loaded=n=>!!store[n]?.ready;
 // a holder that fills itself when the mesh arrives; unit = metres
 export function model(name,scale){
